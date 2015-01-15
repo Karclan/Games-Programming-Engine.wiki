@@ -6,6 +6,6 @@ To create a shared pointer:
 
 This creates a shared pointer to a component with the default constructor, meaning it is set to null. You can check to see if a shared pointer is pointing to null with any of the following
 
-   myPointer == nullptr;   // compare to nullptr
-   myPointer == NULL;      // compare to NULL
-   !myPointer;             // simply use as a bool. False == null
+    myPointer == nullptr;   // compare to nullptr
+    myPointer == NULL;      // compare to NULL
+    !myPointer;             // simply use as a bool. False == null
