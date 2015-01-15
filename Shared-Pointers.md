@@ -28,6 +28,17 @@ This defines SPtr_Component to be a shared pointer to a component. All shared po
 
 
 
+###General Use
+Use shared pointers exactly as you would regular pointers, e.g
+
+    myPointer->DoStuff();
+
+To change what the pointer is pointing to or to set it to null, use the reset function. This has the same params as the constructor.
+
+    myPointer->reset(new SPtr_Camera);
+
+
+
 ###Casting
 There are specific functions for pointer casts in the STL. Rather than static_cast you need to use static_pointer_cast etc. The following code casts myPointer to a shared pointer to a Camera.
 
