@@ -9,3 +9,10 @@ This creates a shared pointer to a component with the default constructor, meani
     myPointer == nullptr;   // compare to nullptr
     myPointer == NULL;      // compare to NULL
     !myPointer;             // simply use as a bool. False == null
+
+
+Because components and other classes are passed around in the engine as shared pointers so frequently, it becomes a chore typing out std::shared_ptr<Component> every time. Typedefs have been used to define shared pointers, usually at the bottom of the header the relate to. E.g in component.h
+
+    typedef std::shared_ptr<Component> SPtr_Component;
+
+This defines SPtr_Component to be a shared pointer to a component. All shared pointers follow the same pattern, e.g SPtr_Camera is a shared pointer to a camera.
