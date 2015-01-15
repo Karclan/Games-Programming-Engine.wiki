@@ -18,9 +18,17 @@ To create an object on the heap and link it to a shared pointer, pass "new Objec
     myPointer = std::shared_ptr<Component>(new Camera()); // new Camera component stored in a pointer to a component
 
 
+
 ###Use of Typedefs
 Because components and other classes are passed around in the engine as shared pointers so frequently, it becomes a chore typing out std::shared_ptr<Component> every time. Typedefs have been used to define shared pointers, usually at the bottom of the header the relate to. E.g in component.h
 
     typedef std::shared_ptr<Component> SPtr_Component;
 
 This defines SPtr_Component to be a shared pointer to a component. All shared pointers follow the same pattern, e.g SPtr_Camera is a shared pointer to a camera.
+
+
+
+###Casting
+There are specific functions for pointer casts in the STL. Rather than static_cast you need to use static_pointer_cast etc. The following code casts myPointer to a shared pointer to a Camera.
+
+    std::static_pointer_cast<Camera>(myPointer);
