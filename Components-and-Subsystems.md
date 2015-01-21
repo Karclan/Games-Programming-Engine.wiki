@@ -1,3 +1,9 @@
 A subsystem is a class that handles the functionality of various components. When a component is added to a game object, the object manager will also send a shared pointer to it to any subsystem that handles it. For example, the RenderSystem class handles all components to do with rendering (renderers, cameras, lights etc). It will store references to these components in various data structures and call required functions in them each frame.
 
 When a new component or subsystem is created it needs to be integrated into the engine properly. This page of the wiki explains how, using the Physics system as an example.
+
+
+
+###Creating a new subsystem
+
+Creating a new subsystem is easy. Create the class as normal.
