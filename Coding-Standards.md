@@ -1,5 +1,6 @@
 Member variables are prefixed with an underscore
-     `_myVariable;`
+
+     _myVariable;
 
 Header files start lowercase but class names begin upper case
      class.h
