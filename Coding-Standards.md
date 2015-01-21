@@ -13,5 +13,5 @@ Functions are lower-camel-case
 
 Const variables including enum values are all uppercase. Enum name itself is upper-camel-case.
 
-      CONST_VALUE = 3;
+     CONST_VALUE = 3;
      enum EnumName { VALUE_ONE, VALUE_TWO};
