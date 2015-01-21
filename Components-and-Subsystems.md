@@ -23,3 +23,13 @@ Then hook it up through the startUp function
         inst->_physicsSys = &physicsSys;
         return inst;
     }
+
+Then note in the startup function in the Engine class, where it calls ObjectManager::startUp
+
+    _objMngr = ObjectManager::startUp(_rendSys, _physicsSys);
+
+Now it's all linked up! You just need to call the appropriate functions in the new subsystem from the main game loop in the engine class. For example, all physics will be done with a fixed time step. So I want a fixedUpdate function in the PhysicsSystem class that is called by the engine every fixed time step (look at the Engine::update() function, each part of the game loop is commented to show what it does!).
+
+
+
+###Creating a new component
