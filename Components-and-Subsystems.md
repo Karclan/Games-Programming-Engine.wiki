@@ -18,8 +18,8 @@ Then hook it up through the startUp function
 
     ObjectManager* ObjectManager::startUp(RenderSystem &rendSys, PhysicsSystem &physicsSys)
     {
-	  ObjectManager* inst = ObjectManager::get();
-	  inst->_rendSys = &rendSys;
-	  inst->_physicsSys = &physicsSys;
-	  return inst;
+        ObjectManager* inst = ObjectManager::get();
+        inst->_rendSys = &rendSys;
+        inst->_physicsSys = &physicsSys;
+        return inst;
     }
