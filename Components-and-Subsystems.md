@@ -10,4 +10,16 @@ Creating a new subsystem is easy. Create the class as normal. Then make an insta
 
     PhysicsSystem _physicsSys;
 
+The object manager class is going to need a reference to this as well as it will be the one that adds new components to it when new game objects are created. E.g. create a variable of type pointer to PhysicsSystem in the ObjectManager class
 
+    PhysicsSystem* _physicsSys;
+
+Then hook it up through the startUp function
+
+    ObjectManager* ObjectManager::startUp(RenderSystem &rendSys, PhysicsSystem &physicsSys)
+    {
+	ObjectManager* inst = ObjectManager::get();
+	inst->_rendSys = &rendSys;
+	inst->_physicsSys = &physicsSys;
+	return inst;
+    }
