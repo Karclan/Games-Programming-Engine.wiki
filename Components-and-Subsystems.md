@@ -6,4 +6,8 @@ When a new component or subsystem is created it needs to be integrated into the 
 
 ###Creating a new subsystem
 
-Creating a new subsystem is easy. Create the class as normal.
+Creating a new subsystem is easy. Create the class as normal. Then make an instance of the class in the Engine class as a member variable (usually on the stack unless there is a good reason to use dynamic memory, which there probably isn't!). In the case of the physics system, I just added this to the engine.h:
+
+    PhysicsSystem _physicSys;
+
+
