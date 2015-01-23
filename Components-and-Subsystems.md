@@ -45,4 +45,14 @@ Component is an abstract class - it requires that you implement the functions ge
             enum Type { TRANSFORM, MODL_REND, CAMERA, ROB_REND, PHY_BODY };
         }
 
-The isOnePerObject() function should return a bool, true if there is only ever one of these allowed on a game object
+The isOnePerObject() function should return a bool, true if there is only ever one of these allowed on a game object. I'm gonna say true for this as I have no idea how to resolve collisions for something with multiple colliders on it! So the two mandatory component functions for PhysicsBody are implemented as follows:
+
+    ComponentType::Type PhysicsBody::getType()
+    {
+        return ComponentType::PHY_BODY;		
+    }
+
+bool PhysicsBody::isOnePerObject()
+    {
+        return true;
+    }
