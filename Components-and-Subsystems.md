@@ -81,4 +81,35 @@ Next, we need to get the engine to add this component to our subsystem and a gam
 
 This casts the component to the correct type and adds to physics subsystem. Actually adding the component to the game object is already taken care of.
 
-Updating SceneManager is a little more complex because the system holds the XML data as data in C++ so it can reset things back to their initial states without having to read the XML again.
+Updating SceneManager is a little more complex because the system holds the XML data as data in C++ so it can reset things back to their initial states without having to read the XML again (not perfect yet, bare with it for now!).
+
+You will need to create 3 new functions in the header. The first will be used to define what info should be written to xml when saving a scene.
+
+    void xmlAddPhysBody(TiXmlElement* go);
+
+The implementation will look something like this
+
+    void xmlAddPhysBody(TiXmlElement* go)
+    {
+        TiXmlElement* physBodyElmnt = new TiXmlElement("COMP"); // Component Element
+        physBodyElmnt->SetAttribute("type", ComponentType::PHY_BODY); // Set type attrib
+        go->LinkEndChild(physBodyElmnt); // Add element to file, this auto cleans up pointer as well
+    }
+
+This will get more complex if you need to define initial variable values for the component later (see other funcs for info, e.g. xmlAddTransform has a lot of initial data).
+
+The second function to create reads XML data and creates a CompData instance, which is a class that holds the initialization data for the component as C++ code.
+
+    CompData newPhysBodyData(TiXmlElement* compElmnt);
+
+The implementation looks something like
+
+    CompData SceneManager::newPhysBodyData(TiXmlElement* compElmnt)
+    {
+        CompData physData(SPtr_PhysBody(new PhysicsBody())); // new component and data
+        return physData;
+    }
+
+Again, this will be more complex if it needs variable initializers. Finally, we need a function that will use the CompData to initialize the actual component.
+
+    void initPhysBody(CompData &comp);
