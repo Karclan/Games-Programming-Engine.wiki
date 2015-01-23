@@ -89,7 +89,7 @@ You will need to create 3 new functions in the header. The first will be used to
 
 The implementation will look something like this
 
-    void xmlAddPhysBody(TiXmlElement* go)
+    void SceneManager::xmlAddPhysBody(TiXmlElement* go)
     {
         TiXmlElement* physBodyElmnt = new TiXmlElement("COMP"); // Component Element
         physBodyElmnt->SetAttribute("type", ComponentType::PHY_BODY); // Set type attrib
