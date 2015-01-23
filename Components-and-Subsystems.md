@@ -33,3 +33,16 @@ Now it's all linked up! You just need to call the appropriate functions in the n
 
 
 ###Creating a new component
+
+Creating new components is a little more complicated because the engine needs to know how to add them to game objects based on info from an XML file. Create the class like normal and inherit from Component.
+
+    class PhysicsBody : public Component {}
+
+Component is an abstract class - it requires that you implement the functions getType() and isOnePerObject(). Simply implement these as public variables with hard-coded return values. The type is the type of component, you will need to update the enum in component.h to include your  new component.
+
+    namespace ComponentType
+        {
+            enum Type { TRANSFORM, MODL_REND, CAMERA, ROB_REND, PHY_BODY };
+        }
+
+The isOnePerObject() function should return a bool, true if there is only ever one of these allowed on a game object
