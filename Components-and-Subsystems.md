@@ -52,7 +52,7 @@ The isOnePerObject() function should return a bool, true if there is only ever o
         return ComponentType::PHY_BODY;		
     }
 
-bool PhysicsBody::isOnePerObject()
+    bool PhysicsBody::isOnePerObject()
     {
         return true;
     }
