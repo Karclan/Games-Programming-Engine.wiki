@@ -56,3 +56,21 @@ The isOnePerObject() function should return a bool, true if there is only ever o
     {
         return true;
     }
+
+Finally, you can define a share pointer to the component at the bottom of the header for ease-of-use.
+
+    typedef std::shared_ptr<PhysicsBody> SPtr_PhysBody;
+
+
+
+
+###Adding the Component to a subsystem
+
+Subsystems store shared pointers to the components they handle in data structures. For now, I've just made a vector of SPtr_PhysBody types in the PhysicsSystem class and created a public function so the engine can add new Sptr_PhysBodys to it, e.g.
+
+    void PhysicsSystem::addPhysBody(SPtr_PhysBody physBody)
+    {
+        _physBodys.push_back(physBody);
+    }
+
+Next, we need to get the engine to add this component to our subsystem and a game object when it is read from XML.
