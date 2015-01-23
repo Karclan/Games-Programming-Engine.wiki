@@ -73,4 +73,12 @@ Subsystems store shared pointers to the components they handle in data structure
         _physBodys.push_back(physBody);
     }
 
-Next, we need to get the engine to add this component to our subsystem and a game object when it is read from XML.
+Next, we need to get the engine to add this component to our subsystem and a game object when it is read from XML. This is taken case of by the ObjectManager class (for adding objects etc) and the SceneManager class (for loading scenes from XML etc). Updating the ObjectManager class is easy. Simply alter the switch statement  in the addComponent method to accommodate your new component, e.g.
+
+    case ComponentType::PHY_BODY:
+        _physicsSys->addPhysBody(std::static_pointer_cast<PhysicsBody>(addedComponent));
+        break;
+
+This casts the component to the correct type and adds to physics subsystem. Actually adding the component to the game object is already taken care of.
+
+Updating SceneManager is a little more complex because the system holds the XML data as data in C++ so it can reset things back to their initial states without having to read the XML again.
