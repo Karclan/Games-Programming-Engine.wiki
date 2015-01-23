@@ -113,3 +113,11 @@ The implementation looks something like
 Again, this will be more complex if it needs variable initializers. Finally, we need a function that will use the CompData to initialize the actual component.
 
     void initPhysBody(CompData &comp);
+
+This can just be a blank function for now - later, you put any code here for initializing it back to the state it is in when created (e.g. starting position for transform).
+
+You can now set up the SceneManager to call the functions you just made at the relevant time. xmlAddPhysBody would be called when saving the scene (currently in writeDemoXML function, which generates the test scene). newPhysBodyData is called from loadFromXML. There is simply a switch statement where you can add something like this:
+
+    case ComponentType::PHY_BODY:	 goData->components.push_back(newPhysBodyData(compElmnt));		break;
+
+initPhysBody is called from initFromInitTable(), although obviously it won't do anything at the moment as there are no initial variable values for this component.
